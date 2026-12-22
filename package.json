@@ -1,6 +1,6 @@
 {
   "name": "terraai-desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "TERRAAI DESKTOP — a private AI chat client",
   "main": "dist/main/main.js",
   "author": "TERRAAI",
@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "better-sqlite3": "^11.7.0",
-    "electron-updater": "^6.3.9",
+    "electron-updater": "^6.8.9",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -32,7 +32,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "electron": "^33.2.1",
-    "electron-builder": "^25.1.8",
+    "electron-builder": "^26.18.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",
     "typescript": "^5.7.2",
@@ -45,9 +45,10 @@
     "files": ["dist/**/*", "package.json"],
     "asar": true,
     "asarUnpack": ["**/better-sqlite3/**"],
-    "win": { "icon": "resources/icon.ico", "target": [{"target":"nsis","arch":["x64"]},{"target":"portable","arch":["x64"]}], "artifactName": "TERRAAI-${productName}-${version}-${arch}.${ext}", "publisherName": "TERRAAI" },
+    "win": { "icon": "resources/icon.ico", "target": [{"target":"nsis","arch":["x64"]},{"target":"portable","arch":["x64"]}], "artifactName": "TERRAAI-${productName}-${version}-${arch}.${ext}", "verifyUpdateCodeSignature": false },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
     "portable": { "artifactName": "TERRAAI-Portable-${version}-${arch}.${ext}" },
-    "publish": [{ "provider": "github", "owner": "YOUR_GITHUB_OWNER", "repo": "terraai-desktop", "releaseType": "release" }]
+    "releaseInfo": { "releaseNotesFile": "resources/release-notes.md" },
+    "publish": [{ "provider": "github", "owner": "VaxStresser", "repo": "MejiAI", "releaseType": "release" }]
   }
 }

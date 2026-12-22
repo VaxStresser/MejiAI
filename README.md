@@ -32,16 +32,18 @@ If the development machine cannot reach npm, push this folder to a GitHub reposi
 
 ## Updates and deployment
 
-Automatic updates use `electron-updater` and the GitHub Releases provider. Replace `YOUR_GITHUB_OWNER` in `package.json` with the actual owner and repository. For each release:
+Packaged NSIS installations check the public `VaxStresser/MejiAI` GitHub Releases feed on launch and every six hours. Users can choose **Update Now**, view release notes and download progress, then **Restart & Install**. NSIS is the supported in-app update target; the portable executable is for manual use.
 
-1. Update `version` in `package.json` using SemVer (`1.0.1` patch, `1.1.0` feature, `2.0.0` breaking release).
-2. Build and publish the NSIS installer with `npm run publish:win` from a configured Windows runner, or create a GitHub Release and upload the generated installer plus builder-generated `latest.yml` and blockmap files.
-3. Use a published release (not a draft or prerelease) for the production updater feed. Include release notes in the GitHub release description; `electron-updater` exposes those notes with update metadata.
-4. Install a release build, then verify it reports the available version, downloads the installer, and restarts into the new version.
+For each release:
 
-Updater checks are disabled in unpackaged development builds and use the real GitHub feed in packaged builds. Keep the existing app data directory intact between versions; chat SQLite and settings are stored under Electron `userData`, outside the installation directory. The updater does not remove them.
+1. Increase `version` in `package.json` using SemVer.
+2. Update `resources/release-notes.md` with that version's notes.
+3. Commit and push, then create and push a matching version tag, for example `git tag v1.0.3 && git push origin v1.0.3`.
+4. The `Publish update release` workflow builds the NSIS installer and publishes the installer, blockmap, and `latest.yml` to a public GitHub Release. It uses GitHub Actions' `GITHUB_TOKEN` with `contents: write`; no personal access token is stored in the repository.
 
-For stronger release integrity, sign the Windows installer with an Authenticode certificate and configure certificate secrets in CI. Do not publish an unsigned installer as a trusted public release. The GitHub owner/repository placeholder must be replaced before an update can find releases.
+The installer currently uses HTTPS from the configured public GitHub repository and verifies the downloaded installer against the SHA-512 hash in the update manifest. Windows Authenticode publisher verification is disabled because no code-signing certificate has been configured. To enforce publisher signature verification, configure a Windows code-signing certificate and matching `publisherName` in the build before enabling it.
+
+**One-time migration:** builds made before version 1.0.2 contain the old placeholder update feed. Install the version 1.0.2 Setup once manually; later versions can arrive through the in-app updater. Chat history and settings stay in Electron `userData`, outside the installation folder.
 
 ## Data and privacy
 
@@ -60,6 +62,6 @@ src/renderer   React UI, markdown, styling
 resources      Brand asset resources
 ```
 
-## Known release setup
+## Release setup
 
-The repository owner and signing certificate are deployment-specific and are intentionally not invented. Configure them before publishing. The updater source is real, but it cannot discover a release until the GitHub target is configured and a release manifest is published.
+The GitHub target is configured for `VaxStresser/MejiAI`. A release is discoverable only after its tagged publish workflow completes successfully.
