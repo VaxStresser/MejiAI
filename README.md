@@ -1,6 +1,6 @@
 # TERRAAI DESKTOP
 
-Desktop chat client built with Electron, React, TypeScript, Tailwind CSS, and SQLite. The user interface and documentation are in Indonesian/English; provider calls use an OpenAI compatible `POST /chat/completions` API.
+Desktop chat client built with Electron, React, TypeScript, Tailwind CSS, and SQLite. The user interface and documentation are in Indonesian/English; provider calls use an OpenAI compatible `POST /chat/completions` API. The supported and default model is `glm-5.3-flash`.
 
 ## Requirements
 

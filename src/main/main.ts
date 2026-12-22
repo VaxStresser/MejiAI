@@ -6,7 +6,7 @@ import { autoUpdater } from 'electron-updater';
 
 type Role='user'|'assistant';
 type ChatMessage={id:string;chatId:string;role:Role;content:string;createdAt:number};
-const models=['deepseek-v4.1-flash','deepseek-v4.1-flash-1017','deepseek-v4.1-flash-1214','deepseek-v4-flash-0731','glm-5.3-flash'];
+const models=['glm-5.3-flash'];
 let win:BrowserWindow;
 let db:Database.Database;
 let active=new Map<string,AbortController>();
@@ -14,7 +14,7 @@ let inFlight=0;
 const MAX_ACTIVE=8;
 const defaults={baseUrl:'https://my.terrarouter.net/v1',model:models[0],temperature:0.7,maxTokens:4096,theme:'dark',checkUpdates:true};
 const settingsPath=()=>path.join(app.getPath('userData'),'settings.json');
-function readSettings(){try{return {...defaults,...JSON.parse(fs.readFileSync(settingsPath(),'utf8'))};}catch{return {...defaults};}}
+function readSettings(){try{const stored=JSON.parse(fs.readFileSync(settingsPath(),'utf8'));const settings={...defaults,...stored};if(!models.includes(settings.model))settings.model=defaults.model;return settings;}catch{return {...defaults};}}
 function writeSettings(s:typeof defaults){fs.mkdirSync(app.getPath('userData'),{recursive:true});fs.writeFileSync(settingsPath(),JSON.stringify(s,null,2),{mode:0o600});}
 function secretPath(){return path.join(app.getPath('userData'),'provider.credential');}
 function getKey(){try{const b=fs.readFileSync(secretPath());return safeStorage.isEncryptionAvailable()?safeStorage.decryptString(b):'';}catch{return '';}}

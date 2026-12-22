@@ -1,6 +1,6 @@
 {
   "name": "terraai-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TERRAAI DESKTOP — a private AI chat client",
   "main": "dist/main/main.js",
   "author": "TERRAAI",
