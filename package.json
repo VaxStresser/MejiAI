@@ -10,8 +10,8 @@
     "build": "tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json && vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.preload.json",
     "start": "electron .",
-    "dist:win": "npm run build && electron-builder --win nsis portable --x64",
-    "dist:win:dir": "npm run build && electron-builder --win dir --x64",
+    "dist:win": "npm run build && electron-builder --win nsis portable --x64 --publish never",
+    "dist:win:dir": "npm run build && electron-builder --win dir --x64 --publish never",
     "publish:win": "npm run build && electron-builder --win nsis --x64 --publish always"
   },
   "dependencies": {
